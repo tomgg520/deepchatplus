@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.deepchat.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.deepchat.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName "1.1.0"
+        // 完全不使用 support/AndroidX 库，只依赖 Android 框架本身
+        vectorDrawables.useSupportLibrary = false
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            // 保持不混淆：本应用没有三方库，包体已经很小，混淆只会增加崩溃风险
+            minifyEnabled false
+            shrinkResources false
+            // 用 debug 签名，保证 assembleRelease 直接生成可安装的 APK
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+}
+
+// 没有任何第三方依赖：更小的安装包、更快的冷启动、无混淆风险
+dependencies {
+}
